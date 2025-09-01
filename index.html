@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>SLA Archive Management System</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header>
+      <img src="logo.jpeg" alt="SLA Logo">
+      <h1>SLA Archive System</h1>
+      <p class="subtitle">
+        Organize and preserve photos, videos, reports, and documents for future SLA archives.
+      </p>
+      <br>
+      <a href="https://sirisialeadershipacademy.org/" target="_blank"
+        style="display:inline-block; padding:12px 20px; background:#004e92; color:#fff; font-size:16px; text-decoration:none; border-radius:8px; font-weight:bold; box-shadow:0 3px 6px rgba(0,0,0,0.3);">
+        🌐 Visit SLA Website Here...
+      </a>
+    </header>
+
+    <!-- ===== FILE MANAGEMENT SECTION ===== -->
+    <div class="file-management">
+
+      <!-- === Photos Drive Card === -->
+      <div class="drive-card photos">
+        <h3><i class="fas fa-camera"></i> Photos Drive</h3>
+        <ul class="file-list">
+          <li><i class="fas fa-image"></i> Site_Visit_2025-08</li>
+          <li><i class="fas fa-image"></i> Community_Event</li>
+          <li><i class="fas fa-image"></i> Construction_Progress</li>
+          <li><i class="fas fa-image"></i> Random_Site_Pictures</li>
+        </ul>
+        <div class="storage-bar">
+          <div class="storage-fill" style="width: 35%; background: #4CAF50;"></div>
+        </div>
+        <div class="file-stats">
+          <span>13 files</span>
+          <span>13% full</span>
+        </div>
+        <div class="drive-actions">
+          <button class="action-btn" onclick="window.location.href='photos.html'">
+            <i class="fas fa-folder-open"></i> View
+          </button>
+          
+        </div>
+      </div>
+
+      <!-- === Reports Drive Card === -->
+      <div class="drive-card reports">
+        <h3><i class="fas fa-file-alt"></i> Reports Drive</h3>
+        <ul class="file-list">
+          <li><i class="fas fa-file-pdf"></i> Monthly_Progress</li>
+          <li><i class="fas fa-file-pdf"></i> Financial_Reports</li>
+          <li><i class="fas fa-file-pdf"></i> Site_Audits</li>
+          <li><i class="fas fa-file-pdf"></i> Assessment</li>
+        </ul>
+        <div class="storage-bar">
+          <div class="storage-fill" style="width: 20%; background: #9C27B0;"></div>
+        </div>
+        <div class="file-stats">
+          <span>22 files</span>
+          <span>10% full</span>
+        </div>
+        <div class="drive-actions">
+          <a href="reports.html" class="action-btn">
+            <i class="fas fa-folder-open"></i> View
+          </a>
+          
+        </div>
+      </div>
+
+      <!-- === Documents Drive Card === -->
+      <div class="drive-card documents">
+        <h3><i class="fas fa-file-contract"></i> Documents Drive</h3>
+        <ul class="file-list">
+          <li><i class="fas fa-file-word"></i> Contracts</li>
+          <li><i class="fas fa-file-word"></i> Agreements</li>
+          <li><i class="fas fa-file-word"></i> Permits</li>
+          <li><i class="fas fa-file-word"></i> Correspondence</li>
+        </ul>
+        <div class="storage-bar">
+          <div class="storage-fill" style="width: 25%; background: #2196F3;"></div>
+        </div>
+        <div class="file-stats">
+          <span>0 files</span>
+          <span>25% full</span>
+        </div>
+        <div class="drive-actions">
+          <a href="docs.html" class="action-btn">
+            <i class="fas fa-folder-open"></i> View
+          </a>
+           
+        </div>
+      </div>
+
+    </div> <!-- End File Management -->
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <p>SLA Archive System | Organized for Future SLA Archives</p>
+      <p>© 2025 SLA Records Management</p>
+    </footer>
+
+  </div> <!-- End Container -->
+
+  <!-- ===== SCRIPT SECTION ===== -->
+  <script>
+    // Redirect function for different drives
+    function viewDrive(type) {
+      window.location.href = "view_files.php?type=" + encodeURIComponent(type);
+    }
+
+    // Photo selection functionality
+    document.querySelectorAll('.photo-item').forEach(item => {
+      item.addEventListener('click', function () {
+        this.parentElement.querySelectorAll('.photo-item').forEach(i => {
+          i.classList.remove('selected');
+        });
+        this.classList.add('selected');
+      });
+    });
+
+    // Update button text for selected items
+    document.querySelectorAll('.photo-item').forEach(item => {
+      const button = item.querySelector('.select-btn');
+      item.addEventListener('click', function () {
+        button.textContent = this.classList.contains('selected') ? 'Selected' : 'Select as Best';
+      });
+    });
+
+    // Upload form feedback (if form exists)
+    const uploadForm = document.querySelector('.upload-form');
+    if (uploadForm) {
+      uploadForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const category = this.querySelector('.category-select').value;
+
+        if (category === 'photos') {
+          alert('Remember: For photos, only upload the best image from similar shots to optimize storage.');
+        }
+
+        alert('Files uploaded successfully to the ' + category + ' archive!');
+      });
+    }
+  </script>
+</body>
+</html>
